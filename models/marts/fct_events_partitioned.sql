@@ -2,7 +2,8 @@
   config(
     materialized='table',
     file_format='parquet',
-    partition_by=['event_year', 'event_month', 'event_day', 'guid_prefix']
+    partition_by=['event_year', 'event_month', 'event_day', 'guid_prefix'],
+    location=env_var('DBT_EXTERNAL_LOCATION') + '/event_table' if target.type == 'databricks' else none
   )
 }}
 

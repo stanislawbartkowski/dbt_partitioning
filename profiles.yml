@@ -20,9 +20,9 @@
 # README.md for how to start that server.
 
 dbt_partitioning:
-  target: dev
+  target: dev_spark
   outputs:
-    dev:
+    dev_spark:
       type: spark
       method: session
       host: NA              # unused for method: session, but a value is required
@@ -31,3 +31,23 @@ dbt_partitioning:
       server_side_parameters:
         "spark.remote": "sc://localhost:15002"
         "spark.sql.sources.partitionOverwriteMode": "dynamic"
+
+    # Databricks target: requires the dbt-databricks adapter (see
+    # requirements.txt) and these environment variables:
+    #   DBT_DATABRICKS_HOST       e.g. adb-1234567890123456.7.azuredatabricks.net
+    #   DBT_DATABRICKS_HTTP_PATH  e.g. /sql/1.0/warehouses/<warehouse-id>
+    #   DBT_DATABRICKS_TOKEN      personal access token
+    #   DBT_CATALOG               Unity Catalog name
+    #   DBT_SCHEMA                target schema
+    # Run with: .venv/bin/dbt run --target dev_databricks
+    dev_databricks:
+      type: databricks
+      host: "{{ env_var('DBT_DATABRICKS_HOST') }}"
+      http_path: "{{ env_var('DBT_DATABRICKS_HTTP_PATH') }}"
+      token: "{{ env_var('DBT_DATABRICKS_TOKEN') }}"
+      catalog: "{{ env_var('DBT_CATALOG') }}"
+      schema: "{{ env_var('DBT_SCHEMA') }}"
+      threads: 4
+      connect_retries: 0
+      connect_timeout: 10
+      user_agent_entry: "dbt-databricks"
