@@ -1,0 +1,33 @@
+# Sample profile for this project.
+#
+# dbt looks for profiles.yml in ~/.dbt/ by default. Either copy this file
+# there, merge the "dbt_partitioning" block into your existing
+# ~/.dbt/profiles.yml, or point DBT_PROFILES_DIR / --profiles-dir at this
+# directory to use it in place.
+#
+# IMPORTANT: this requires the classic (pure Python) dbt-core + dbt-spark
+# adapter, installed in this project's own .venv (see requirements.txt and
+# README.md). The `dbt` on PATH may resolve to dbt-fusion (the compiled
+# Rust engine now shipped by newer dbt-core releases), which does NOT
+# support method: session for Spark. Always run this project with
+# .venv/bin/dbt, not a bare `dbt`.
+#
+# Connection method: dbt-spark's `session` method builds a session via
+# SparkSession.builder.enableHiveSupport().getOrCreate(). Setting
+# spark.remote in server_side_parameters below makes that call transparently
+# open a real Spark Connect client session against a running
+# start-connect-server.sh, instead of an embedded local session. See
+# README.md for how to start that server.
+
+dbt_partitioning:
+  target: dev
+  outputs:
+    dev:
+      type: spark
+      method: session
+      host: NA              # unused for method: session, but a value is required
+      schema: default
+      threads: 1
+      server_side_parameters:
+        "spark.remote": "sc://localhost:15002"
+        "spark.sql.sources.partitionOverwriteMode": "dynamic"

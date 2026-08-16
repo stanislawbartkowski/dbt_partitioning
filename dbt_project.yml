@@ -1,0 +1,30 @@
+name: 'dbt_partitioning'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dbt_partitioning'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbt_partitioning:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+      +file_format: parquet
+      +schema: partitioned_mart
+
+seeds:
+  dbt_partitioning:
+    events:
+      +schema: partitioned_raw

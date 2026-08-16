@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: partitioned_raw
+    description: Generic upstream source. Point this at whatever table your real source lands in.
+    tables:
+      - name: events
+        description: Generic raw source table — expects an id, a guid, an event timestamp, and a payload column.

@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: fct_events_partitioned
+    description: >
+      Generic fact table, partitioned on disk as yyyy/mm/dd/guid_prefix
+      (event_year=.../event_month=.../event_day=.../guid_prefix=...).
+    columns:
+      - name: id
+        tests:
+          - not_null
+      - name: guid
+        tests:
+          - not_null
+      - name: event_ts
+        tests:
+          - not_null
+      - name: event_year
+        description: Partition column — 4-digit year derived from event_ts.
+      - name: event_month
+        description: Partition column — 2-digit month derived from event_ts.
+      - name: event_day
+        description: Partition column — 2-digit day derived from event_ts.
+      - name: guid_prefix
+        description: Partition column — first 2 characters of guid, used to fan out large partitions.
